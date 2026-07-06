@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SLS - Final Results | Sphinx University</title>
+  <meta name="description" content="Sphinx University Student Learning System - Final Results"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Results-specific styles ── */
+    .page-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+    .page-heading h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a2940;
+    }
+    .watch-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e74c3c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .watch-video-btn:hover { background: #c0392b; }
+
+    .page-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    /* Semester summary */
+    .semester-summary {
+      padding: 16px 24px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .semester-summary .sem-title {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .semester-summary .sem-title strong {
+      color: #1a2940;
+      font-weight: 700;
+    }
+    .gpa-row {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .gpa-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gpa-item .gpa-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #888;
+      letter-spacing: 0.5px;
+    }
+    .gpa-item .gpa-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e74c3c;
+      background: #fff8f8;
+      border: 1px solid #f5c6cb;
+      border-radius: 4px;
+      padding: 2px 10px;
+    }
+
+    /* Courses list */
+    .courses-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .courses-card .card-header {
+      background: linear-gradient(90deg, #1aaa6e 0%, #27ae60 100%);
+      padding: 14px 24px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .course-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid #f0f2f5;
+      transition: background 0.15s;
+      animation: fadeUp 0.4s ease both;
+    }
+    .course-item:last-child { border-bottom: none; }
+    .course-item:hover { background: #fafbfc; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .course-item:nth-child(1) { animation-delay: 0.05s; }
+    .course-item:nth-child(2) { animation-delay: 0.10s; }
+    .course-item:nth-child(3) { animation-delay: 0.15s; }
+    .course-item:nth-child(4) { animation-delay: 0.20s; }
+    .course-item:nth-child(5) { animation-delay: 0.25s; }
+
+    .status-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 52px;
+    }
+    .status-x {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #e74c3c;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .status-text-fail {
+      font-size: 10px;
+      font-weight: 700;
+      color: #e74c3c;
+      letter-spacing: 0.5px;
+    }
+    .status-text-pass {
+      font-size: 10px;
+      font-weight: 700;
+      color: #27ae60;
+      letter-spacing: 0.5px;
+    }
+
+    .course-info {
+      flex: 1;
+    }
+    .course-info .course-code {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a2940;
+      margin-bottom: 2px;
+    }
+    .course-info .course-code .code-tag {
+      color: #e67e22;
+    }
+    .course-info .course-grade {
+      font-size: 12px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e74c3c;
+      color: #fff;
+    }
+    .grade-badge.pass {
+      background: #27ae60;
+    }
+    .grade-badge.good {
+      background: #2980b9;
+    }
+    .grade-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #27ae60;
+    }
+    .good-label {
+      color: #2980b9;
+    }
+    .status-check {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #27ae60;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Summary footer */
+    .results-footer {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      font-size: 12px;
+      color: #888;
+    }
+    .results-footer strong { color: #1a2940; }
+  </style>
+</head>
+<body>
+
+  <!-- Auth guard -->
+  <script>
+    if (!sessionStorage.getItem('sls_logged')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- ─── Top Navigation ─── -->
+  <nav class="topnav">
+    <div class="brand">
+      <div>
+        <div class="sls-logo">SLS</div>
+        <div class="sls-sub">Sphinx University Learning Management System</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="nav-icon" title="Notifications">&#128276;</span>
+      <span class="nav-icon" title="Messages">&#128172;</span>
+      <span class="nav-icon" title="Alerts">&#128274;</span>
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <span class="user-id">5231256</span>
+        <span class="nav-icon" style="margin-left:4px; font-size:10px;">&#9660;</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Semester tag -->
+  <div class="semester-pill">Summer - 2025-2026 &nbsp;|&nbsp; Current Semester</div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ─── Layout ─── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-item">
+        <span class="s-icon">&#127968;</span> Home
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128100;</span> Personal Information
+        <span class="arrow">&#9658;</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128218;</span> Courses External
+        <span class="arrow">&#9658;</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128196;</span> Documents Requests
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128203;</span> Study History
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128227;</span> Surveys &amp; Announce.
+      </a>
+
+      <!-- Exams & Grades (expanded) -->
+      <a href="#" class="sidebar-item open" onclick="return false;">
+        <span class="s-icon">&#128220;</span> Exams &amp; Grades
+        <span class="arrow" style="transform:rotate(90deg);">&#9658;</span>
+      </a>
+      <div class="sidebar-sub open">
+        <a href="#" class="sidebar-item">Exams Schedule</a>
+        <a href="results.html" class="sidebar-item active">Final Result</a>
+        <a href="#" class="sidebar-item">Grades Book</a>
+      </div>
+
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128178;</span> Financial
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128205;</span> Placements
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128736;</span> Others
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128187;</span> E-Learning
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128221;</span> Academic Reg.
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128198;</span> Semester Works
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#127891;</span> Stud. Activities
+        <span class="badge">NEW</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128116;</span> Military Service
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="dashboard.html">&#127968; Home</a>
+        <span class="sep">&#8250;</span>
+        <span>Final Results</span>
+      </div>
+
+      <!-- Page heading -->
+      <div class="page-heading">
+        <h1>Final Results</h1>
+        <a href="#" class="watch-video-btn">&#9654; Watch Video</a>
+      </div>
+      <p class="page-desc">List of courses that is registered at the current semester with final grade.</p>
+
+      <!-- Semester Summary -->
+      <div class="semester-summary">
+        <div class="sem-title">
+          Semester Result: <strong>2025-2026 Spring</strong>
+        </div>
+        <div class="gpa-row">
+          <div class="gpa-item">
+            <span class="gpa-label">SGPA:</span>
+            <span class="gpa-value">1.3 / 4</span>
+          </div>
+          <div class="gpa-item">
+            <span class="gpa-label">CGPA:</span>
+            <span class="gpa-value">1.271 / 4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses List -->
+      <div class="courses-card">
+        <div class="card-header">&#128220; COURSES LIST</div>
+
+        <!-- Course 1 -->
+        <div class="course-item">
+          <div class="status-indicator">
+            <div class="status-check">&#10003;</div>
+            <span class="status-text-pass">Passed</span>
+          </div>
+          <div class="course-info">
+            <div class="course-code">
+              <span class="code-tag">DMAT202</span> - Dental Biomaterials II
+            </div>
+            <div class="course-grade">
+              Grade: &nbsp;<span class="grade-badge pass">2</span>
+              &nbsp;<span class="grade-label">Acceptable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-item">
+          <div class="status-indicator">
+            <div class="status-check">&#10003;</div>
+            <span class="status-text-pass">Passed</span>
+          </div>
+          <div class="course-info">
+            <div class="course-code">
+              <span class="code-tag">GLN101</span> - English Language (2)
+            </div>
+            <div class="course-grade">
+              Grade: &nbsp;<span class="grade-badge good">2</span>
+              &nbsp;<span class="grade-label good-label">Good</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-item">
+          <div class="status-indicator">
+            <div class="status-x">&#10005;</div>
+            <span class="status-text-fail">Failed</span>
+          </div>
+          <div class="course-info">
+            <div class="course-code">
+              <span class="code-tag">HDENT101</span> - Human Dentition I
+            </div>
+            <div class="course-grade">
+              Grade: &nbsp;<span class="grade-badge">F</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-item">
+          <div class="status-indicator">
+            <div class="status-check">&#10003;</div>
+            <span class="status-text-pass">Passed</span>
+          </div>
+          <div class="course-info">
+            <div class="course-code">
+              <span class="code-tag">HPHYS202</span> - General Physiology II
+            </div>
+            <div class="course-grade">
+              Grade: &nbsp;<span class="grade-badge pass">2</span>
+              &nbsp;<span class="grade-label">Acceptable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-item">
+          <div class="status-indicator">
+            <div class="status-check">&#10003;</div>
+            <span class="status-text-pass">Passed</span>
+          </div>
+          <div class="course-info">
+            <div class="course-code">
+              <span class="code-tag">OBIOL202</span> - Oral Biology II
+            </div>
+            <div class="course-grade">
+              Grade: &nbsp;<span class="grade-badge good">2</span>
+              &nbsp;<span class="grade-label good-label">Good</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /courses-card -->
+
+      <div class="results-footer">
+        <strong>Note:</strong> Results shown are for the 2025-2026 Spring semester. Contact your academic advisor for any inquiries.
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function logout() {
+      sessionStorage.removeItem('sls_logged');
+      window.location.href = 'index.html';
+    }
+    function toggleSidebar() {
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const btn     = document.getElementById('hamburgerBtn');
+      const isOpen  = sidebar.classList.contains('mobile-open');
+      if (isOpen) { closeSidebar(); }
+      else {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('active');
+        btn.classList.add('open');
+      }
+    }
+    function closeSidebar() {
+      document.querySelector('.sidebar').classList.remove('mobile-open');
+      document.getElementById('sidebarOverlay').classList.remove('active');
+      document.getElementById('hamburgerBtn').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SLS - Home | Sphinx University</title>
+  <meta name="description" content="Sphinx University Student Learning System - Student Dashboard"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Dashboard-specific styles ── */
+    .welcome-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .welcome-box h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a2940;
+      margin-bottom: 4px;
+    }
+    .welcome-box .student-name {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .welcome-box .congrats-text {
+      font-size: 13px;
+      color: #27ae60;
+      margin-bottom: 6px;
+    }
+    .welcome-box .sub-text {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      border-bottom: 2px solid #eee;
+      margin-top: 18px;
+      gap: 0;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: #e67e22; }
+    .tab-btn.active {
+      color: #e67e22;
+      border-bottom-color: #e67e22;
+      font-weight: 600;
+    }
+
+    .tab-pane { display: none; padding: 20px 0 0; }
+    .tab-pane.active { display: block; }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      color: #bbb;
+    }
+    .empty-state .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+    .empty-state p { font-size: 13px; }
+
+    /* ── Profile Card (right side) ── */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    .profile-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+      height: fit-content;
+      position: sticky;
+      top: 72px;
+    }
+    .profile-header {
+      background: linear-gradient(135deg, #1a2940 0%, #2d4a6e 100%);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .profile-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 22px; font-weight: 700;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .profile-header-info .pname {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .profile-header-info .pid {
+      color: #8fa8c8;
+      font-size: 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: #1aaa6e;
+    }
+    .stat-cell {
+      padding: 14px 8px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell .s-value {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-cell .s-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+
+    .about-section {
+      padding: 16px 20px;
+    }
+    .about-section .about-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 12px;
+    }
+    .about-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 12px;
+    }
+    .about-row .label {
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+    .about-row .value {
+      color: #333;
+      font-weight: 500;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #27ae60;
+      margin-right: 4px;
+    }
+
+    /* Graduation ring */
+    .grad-section {
+      padding: 12px 20px 20px;
+      text-align: center;
+      border-top: 1px solid #f0f2f5;
+    }
+    .grad-section .grad-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 16px;
+    }
+    .ring-wrapper {
+      position: relative;
+      width: 110px; height: 110px;
+      margin: 0 auto 8px;
+    }
+    .ring-wrapper svg {
+      transform: rotate(-90deg);
+    }
+    .ring-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .ring-center .hrs {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a2940;
+      line-height: 1;
+    }
+    .ring-center .hrs-label {
+      font-size: 10px;
+      color: #888;
+      margin-top: 2px;
+    }
+    .grad-desc {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Help & Support footer */
+    .help-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid #f0f2f5;
+    }
+    .help-btn {
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .help-btn:first-child {
+      background: #1a2940;
+      color: #fff;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .help-btn:last-child {
+      background: #e67e22;
+      color: #fff;
+    }
+    .help-btn:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <!-- Auth guard -->
+  <script>
+    if (!sessionStorage.getItem('sls_logged')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- ─── Top Navigation ─── -->
+  <nav class="topnav">
+    <div class="brand">
+      <div>
+        <div class="sls-logo">SLS</div>
+        <div class="sls-sub">Sphinx University Learning Management System</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="nav-icon" title="Notifications">&#128276;</span>
+      <span class="nav-icon" title="Messages">&#128172;</span>
+      <span class="nav-icon" title="Alerts">&#128274;</span>
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <span class="user-id">5231256</span>
+        <span class="nav-icon" style="margin-left:4px; font-size:10px;">&#9660;</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Semester tag -->
+  <div class="semester-pill">Summer - 2025-2026 &nbsp;|&nbsp; Current Semester</div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ─── Layout ─── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="sidebar-item active" id="nav-home">
+        <span class="s-icon">&#127968;</span> Home
+      </a>
+      <a href="#" class="sidebar-item" onclick="toggleSub('sub-personal',this)">
+        <span class="s-icon">&#128100;</span> Personal Information
+        <span class="arrow">&#9658;</span>
+      </a>
+      <div class="sidebar-sub" id="sub-personal"></div>
+
+      <a href="#" class="sidebar-item" onclick="toggleSub('sub-courses',this)">
+        <span class="s-icon">&#128218;</span> Courses External
+        <span class="arrow">&#9658;</span>
+      </a>
+      <div class="sidebar-sub" id="sub-courses"></div>
+
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128196;</span> Documents Requests
+      </a>
+
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128203;</span> Study History
+      </a>
+
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128227;</span> Surveys &amp; Announce.
+      </a>
+
+      <a href="#" class="sidebar-item" onclick="toggleSub('sub-exams',this)">
+        <span class="s-icon">&#128220;</span> Exams &amp; Grades
+        <span class="arrow">&#9658;</span>
+      </a>
+      <div class="sidebar-sub open" id="sub-exams">
+        <a href="#" class="sidebar-item">Exams Schedule</a>
+        <a href="results.html" class="sidebar-item">Final Result</a>
+        <a href="#" class="sidebar-item">Grades Book</a>
+      </div>
+
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128178;</span> Financial
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128205;</span> Placements
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128736;</span> Others
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128187;</span> E-Learning
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128221;</span> Academic Reg.
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128198;</span> Semester Works
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#127891;</span> Stud. Activities
+        <span class="badge">NEW</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <span class="s-icon">&#128116;</span> Military Service
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="dashboard.html">&#127968; Home</a>
+      </div>
+
+      <div class="page-grid">
+
+        <!-- Left Column -->
+        <div>
+          <div class="welcome-box">
+            <h1>Welcome back,</h1>
+            <div class="student-name">Mohammed Ezz Eldeen Mohammed</div>
+            <p class="congrats-text">Congratulations, You are now on the electronic portal of Sphinx University.</p>
+            <p class="sub-text">We're glad you're here, and will be happy to help you.</p>
+
+            <div class="tab-bar">
+              <button class="tab-btn active" onclick="switchTab('files',this)">
+                &#128196; Files
+              </button>
+              <button class="tab-btn" onclick="switchTab('events',this)">
+                &#128197; Today Events
+              </button>
+              <button class="tab-btn" onclick="switchTab('notifs',this)">
+                &#128276; Latest Notifications
+              </button>
+              <button class="tab-btn" onclick="switchTab('msgs',this)">
+                &#128172; Latest Messages
+              </button>
+            </div>
+
+            <div class="tab-pane active" id="tab-files">
+              <div class="empty-state">
+                <div class="empty-icon">&#128196;</div>
+                <p>No Files founded for you.</p>
+              </div>
+            </div>
+            <div class="tab-pane" id="tab-events">
+              <div class="empty-state">
+                <div class="empty-icon">&#128197;</div>
+                <p>No events today.</p>
+              </div>
+            </div>
+            <div class="tab-pane" id="tab-notifs">
+              <div class="empty-state">
+                <div class="empty-icon">&#128276;</div>
+                <p>No new notifications.</p>
+              </div>
+            </div>
+            <div class="tab-pane" id="tab-msgs">
+              <div class="empty-state">
+                <div class="empty-icon">&#128172;</div>
+                <p>No new messages.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Profile Card -->
+        <div>
+          <div class="profile-card">
+            <div class="profile-header">
+              <div class="profile-avatar">M</div>
+              <div class="profile-header-info">
+                <div class="pname">Mohammed Ezz Eldeen Mohammed</div>
+                <div class="pid">&#128203; 5231256</div>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-cell">
+                <div class="s-value">1</div>
+                <div class="s-label">LEVEL</div>
+              </div>
+              <div class="stat-cell">
+                <div class="s-value">1.271</div>
+                <div class="s-label">CGPA</div>
+              </div>
+              <div class="stat-cell">
+                <div class="s-value">31</div>
+                <div class="s-label">TPH</div>
+              </div>
+            </div>
+
+            <div class="about-section">
+              <div class="about-title">About Me</div>
+              <div class="about-row">
+                <span class="label">Faculty</span>
+                <span class="value">Oral and Dental Medicine</span>
+              </div>
+              <div class="about-row">
+                <span class="label">Program</span>
+                <span class="value">Oral and Dental Medicine</span>
+              </div>
+              <div class="about-row">
+                <span class="label">Guide</span>
+                <span class="value">Amira abdelaziz Osman</span>
+              </div>
+              <div class="about-row">
+                <span class="label">Status</span>
+                <span class="value"><span class="status-dot"></span>Regular</span>
+              </div>
+            </div>
+
+            <div class="grad-section">
+              <div class="grad-title">Graduation Info</div>
+              <div class="ring-wrapper">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <!-- Background circle -->
+                  <circle cx="55" cy="55" r="46"
+                    fill="none"
+                    stroke="#f0f2f5"
+                    stroke-width="10"/>
+                  <!-- Progress circle -->
+                  <circle cx="55" cy="55" r="46"
+                    fill="none"
+                    stroke="#2ecc71"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="289"
+                    stroke-dashoffset="100"
+                    style="transition: stroke-dashoffset 1.2s ease;"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="hrs">151</div>
+                  <div class="hrs-label">Hrs</div>
+                </div>
+              </div>
+              <div class="grad-desc">to be Graduated</div>
+            </div>
+
+            <div class="help-bar">
+              <div class="help-btn">&#128172; Help &amp; Suggestions</div>
+              <div class="help-btn">&#9654; Product Videos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function toggleSub(id, el) {
+      const sub = document.getElementById(id);
+      const isOpen = sub.classList.contains('open');
+      document.querySelectorAll('.sidebar-sub').forEach(s => s.classList.remove('open'));
+      document.querySelectorAll('.sidebar-item.open').forEach(s => s.classList.remove('open'));
+      if (!isOpen) {
+        sub.classList.add('open');
+        el.classList.add('open');
+      }
+    }
+
+    function switchTab(name, el) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      el.classList.add('active');
+    }
+
+    function logout() {
+      sessionStorage.removeItem('sls_logged');
+      window.location.href = 'index.html';
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const btn     = document.getElementById('hamburgerBtn');
+      const isOpen  = sidebar.classList.contains('mobile-open');
+      if (isOpen) { closeSidebar(); }
+      else {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('active');
+        btn.classList.add('open');
+      }
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('mobile-open');
+      document.getElementById('sidebarOverlay').classList.remove('active');
+      document.getElementById('hamburgerBtn').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

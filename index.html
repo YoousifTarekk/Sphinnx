@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SLS - Sphinx University Learning Management System</title>
+  <meta name="description" content="Sphinx University Learning Management System - Student Portal Login"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #fff;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .top-bar .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-bar img.logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .top-bar .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .top-bar .logo-text span:first-child {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e67e22;
+      letter-spacing: 2px;
+    }
+    .top-bar .logo-text span:last-child {
+      font-size: 10px;
+      font-weight: 500;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .orange-bar {
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e67e22, #f39c12);
+      z-index: 99;
+    }
+
+    /* Background Hero */
+    .hero {
+      position: fixed;
+      top: 75px; left: 0; right: 0; bottom: 0;
+      background: url('campus_bg.png') center center / cover no-repeat;
+      filter: brightness(0.75);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 100%);
+    }
+
+    /* Login Card */
+    .login-wrapper {
+      position: fixed;
+      top: 75px; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 60px;
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-radius: 4px;
+      padding: 28px 28px 24px;
+      width: 280px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      animation: slideIn 0.5s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .input-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 13px;
+    }
+    .login-card input[type="text"],
+    .login-card input[type="password"] {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 0 10px 0 32px;
+      font-size: 13px;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .login-card input:focus {
+      border-color: #e67e22;
+      box-shadow: 0 0 0 3px rgba(230,126,34,0.12);
+    }
+    .login-card input::placeholder { color: #bbb; }
+
+    /* Radio row */
+    .radio-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .radio-row label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #444;
+      cursor: pointer;
+    }
+    .radio-row input[type="radio"] {
+      accent-color: #27ae60;
+      width: 13px; height: 13px;
+    }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: #2980b9;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover { color: #e67e22; text-decoration: underline; }
+
+    .btn-login {
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-login:hover {
+      background: linear-gradient(135deg, #d35400 0%, #c0392b 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(230,126,34,0.5);
+    }
+    .btn-login:active { transform: translateY(0); }
+
+    .btn-login .spinner {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-login.loading .btn-text { display: none; }
+    .btn-login.loading .spinner { display: block; }
+
+    .error-msg {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #fee;
+      border: 1px solid #f5c6cb;
+      border-radius: 3px;
+      color: #c0392b;
+      font-size: 12px;
+      display: none;
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+    }
+    .error-msg.visible { display: block; }
+
+    /* Technical Support Tab */
+    .tech-support {
+      position: fixed;
+      right: -62px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      background: #e74c3c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 4px 4px 0 0;
+      transition: right 0.3s;
+      white-space: nowrap;
+    }
+    .tech-support:hover { right: -50px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="logo-area">
+      <img src="logo.png" alt="Sphinx University Logo" class="logo"/>
+      <div class="logo-text">
+        <span>SPHINX</span>
+        <span>UNIVERSITY</span>
+      </div>
+    </div>
+  </div>
+  <div class="orange-bar"></div>
+
+  <!-- Hero Background -->
+  <div class="hero"><div class="hero-overlay"></div></div>
+
+  <!-- Login Form -->
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="input-group">
+        <span class="input-icon">&#128100;</span>
+        <input type="text" id="username" placeholder="User Name" autocomplete="off"/>
+      </div>
+
+      <div class="radio-row">
+        <label><input type="radio" name="usertype" value="student" checked/> Student</label>
+        <label><input type="radio" name="usertype" value="graduate"/> Graduate</label>
+        <label><input type="radio" name="usertype" value="parent"/> Parent</label>
+        <label><input type="radio" name="usertype" value="staff"/> Staff</label>
+      </div>
+
+      <div class="input-group">
+        <span class="input-icon">&#128269;</span>
+        <input type="password" id="password" placeholder="Password" autocomplete="off"/>
+      </div>
+
+      <a href="#" class="forgot-link">Forget your password?</a>
+
+      <button class="btn-login" id="loginBtn" onclick="doLogin()">
+        <span class="btn-text">Login</span>
+        <span class="spinner"></span>
+      </button>
+
+      <div class="error-msg" id="errMsg">
+        Invalid username or password. Please try again.
+      </div>
+    </div>
+  </div>
+
+  <!-- Technical Support -->
+  <div class="tech-support">TECHNICAL SUPPORT</div>
+
+  <script>
+    const VALID_USER = '5231256';
+    const VALID_PASS = '#30505012606191';
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogin() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const btn  = document.getElementById('loginBtn');
+      const err  = document.getElementById('errMsg');
+
+      err.classList.remove('visible');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(function() {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+
+        if (user === VALID_USER && pass === VALID_PASS) {
+          sessionStorage.setItem('sls_logged', '1');
+          window.location.href = 'dashboard.html';
+        } else {
+          err.classList.add('visible');
+        }
+      }, 900);
+    }
+  </script>
+</body>
+</html>

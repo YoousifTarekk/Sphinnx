@@ -1,0 +1,329 @@
+/* ====================================================
+   SLS - Sphinx University - Shared Styles
+   ==================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* ─── Top Navigation Bar ─────────────────────── */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  background: linear-gradient(90deg, #1a2940 0%, #243650 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.topnav .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topnav .brand .sls-logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.topnav .brand .sls-sub {
+  color: #8fa8c8;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  max-width: 120px;
+}
+.topnav .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topnav .nav-icon {
+  color: #8fa8c8;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.topnav .nav-icon:hover { color: #fff; }
+.topnav .user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 4px 12px 4px 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.topnav .user-pill:hover { background: rgba(255,255,255,0.14); }
+.topnav .user-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e67e22, #f39c12);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+.topnav .user-id {
+  color: #e0e8f0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ─── Hamburger Button (mobile only) ─────────── */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.hamburger-btn:hover { background: rgba(255,255,255,0.16); }
+.hamburger-btn span {
+  display: block;
+  width: 18px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+/* animated X when open */
+.hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Semester pill */
+.semester-pill {
+  position: fixed;
+  top: 52px; left: 0;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 12px;
+  z-index: 999;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Layout: Sidebar + Content ──────────────── */
+.layout {
+  display: flex;
+  padding-top: 52px;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─────────────────────────────────── */
+.sidebar {
+  width: 190px;
+  min-width: 190px;
+  background: #fff;
+  border-right: 1px solid #e8ecf0;
+  min-height: calc(100vh - 52px);
+  position: fixed;
+  top: 52px;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 900;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.06);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: #4a5568;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.sidebar-item:hover {
+  background: #f7f9fc;
+  color: #e67e22;
+  border-left-color: #e67e22;
+}
+.sidebar-item.active {
+  background: #fff8f3;
+  color: #e67e22;
+  border-left-color: #e67e22;
+  font-weight: 600;
+}
+.sidebar-item .s-icon {
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sidebar-item .badge {
+  margin-left: auto;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 8px;
+}
+
+/* Sub-items (collapsible) */
+.sidebar-sub {
+  background: #fafbfc;
+  border-left: 3px solid #e67e22;
+  display: none;
+}
+.sidebar-sub.open { display: block; }
+.sidebar-sub .sidebar-item {
+  padding-left: 28px;
+  font-size: 12px;
+  border-left: none;
+}
+.sidebar-sub .sidebar-item.active {
+  color: #e67e22;
+  font-weight: 600;
+}
+
+/* Arrow indicator */
+.sidebar-item .arrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+  font-size: 10px;
+  color: #aaa;
+}
+.sidebar-item.open .arrow { transform: rotate(90deg); }
+
+/* ─── Main Content ────────────────────────────── */
+.main-content {
+  margin-left: 190px;
+  flex: 1;
+  padding: 20px;
+  min-height: calc(100vh - 52px);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 16px;
+}
+.breadcrumb a { color: #3498db; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .sep { color: #ccc; }
+
+/* ─── Cards ───────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 14px 20px;
+  background: linear-gradient(90deg, #e67e22, #f39c12);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Collapse toggle button in sidebar */
+.sidebar-toggle {
+  position: fixed;
+  top: 52px;
+  left: 190px;
+  width: 18px;
+  height: 40px;
+  background: #e67e22;
+  border: none;
+  cursor: pointer;
+  z-index: 901;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 4px 4px 0;
+  color: #fff;
+  font-size: 10px;
+  transition: left 0.3s;
+}
+
+/* ─── Sidebar Overlay (mobile) ────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 850;
+  backdrop-filter: blur(1px);
+  animation: fadeOverlay 0.25s ease;
+}
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Mobile Responsive ───────────────────────── */
+@media (max-width: 768px) {
+
+  /* Show hamburger, hide some nav icons */
+  .hamburger-btn { display: flex !important; }
+  .topnav .nav-icon { display: none; }
+  .topnav .user-id  { display: none; }
+  .topnav .user-pill {
+    padding: 4px 8px;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    justify-content: center;
+  }
+  .topnav .brand .sls-sub { display: none; }
+
+  /* Sidebar hidden off-screen by default */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 900;
+    box-shadow: none;
+  }
+  /* Sidebar open state */
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.25);
+  }
+
+  /* Show overlay when sidebar is open */
+  .sidebar-overlay.active { display: block; }
+
+  /* Main content takes full width */
+  .main-content {
+    margin-left: 0 !important;
+    padding: 14px;
+  }
+
+  /* Semester pill full width */
+  .semester-pill { font-size: 9px; }
+
+  /* Hide desktop sidebar-toggle */
+  .sidebar-toggle { display: none; }
+}
